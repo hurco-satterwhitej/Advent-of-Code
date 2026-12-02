@@ -82,3 +82,20 @@ class ColorRobot
         return distanceTraveled;
     }
 }
+
+private void Advent2026_Day2()
+{
+    //Input contains a single line program for a robot.
+    //The program works as follows: the robot is on a track of colored tiles that alternate r, o, y, g, b, and v, repeating.
+    //The program indicates char by char from the starting position the next tile the robot should travel to.
+    var rawFile = File.ReadAllLines(@"Input.txt");
+    string robotProgram = rawFile[0];
+    ColorRobot robot = new ColorRobot('r', "roygbv");
+    //Part 1: run the program as it comes in.
+    long distanceTraveledPart1 = robot.RunProgram(robotProgram);
+    //Part 2: sort the program such that the longest distance is achieved.
+    //... this is just all r's followed by all v's followed by all b's, etc. right?
+    robot.currentColor = 'r';
+    long distanceTraveledPart2 = robot.RunProgramForLongestDistance(robotProgram);
+    MessageBox.Show("Distance traveled P1: " + distanceTraveledPart1.ToString() + "\nDistance traveled P1: " + distanceTraveledPart2.ToString());
+}
