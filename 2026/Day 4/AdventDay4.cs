@@ -77,18 +77,13 @@ private void Advent2026_Day4()
     //Example - the code "rgbrgbrgbr" can be reproduced with three instructions - "rgb" - looped until the final "gb" are cut off. The answer for this barcode is 3.
     //? is a wildcard and can be replaced with any character that will help make the shortest loop.
     var rawFile = File.ReadAllLines(@"Input.txt");
-    List<string> barcodes = new List<string>();
-    //Part 1: Each line of the file is its own distinct barcode.
-    foreach(var line in rawFile)
-    {
-        barcodes.Add(line);
-    }
     long runningCountPart1 = 0;
     Dictionary<char, byte> colorMap = new Dictionary<char, byte>();
     EstablishColorMap(ref colorMap);
-    foreach (string barcode in barcodes)
+    //Part 1: Each line of the file is its own distinct barcode.
+    foreach(var line in rawFile)
     {
-        runningCountPart1 += GetBarcodeLoopLength(barcode, ref colorMap);
+        runningCountPart1 += GetBarcodeLoopLength(line, ref colorMap);
     }
     //Part 2: My bad, it's actually one REALLY long barcode.
     string bigAssBarcode = "";
