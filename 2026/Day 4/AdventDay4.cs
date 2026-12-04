@@ -87,9 +87,9 @@ private void Advent2026_Day4()
     }
     //Part 2: My bad, it's actually one REALLY long barcode.
     string bigAssBarcode = "";
-    foreach (var barcode in barcodes)
+    foreach (var line in rawFile)
     {
-        bigAssBarcode += barcode;
+        bigAssBarcode += line;
     }
     long runningCountPart2 = GetBarcodeLoopLength(bigAssBarcode, ref colorMap);
     MessageBox.Show("Part 1: " + runningCountPart1.ToString() + "\nPart 2: " + runningCountPart2.ToString());
